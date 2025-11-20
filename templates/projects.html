@@ -1,0 +1,483 @@
+{% extends 'base.html' %}
+
+{% block title %}Projects - Wilson Lenangida Portfolio{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* #1a1a2e Background Theme */
+    body {
+        background: #1a1a2e !important;
+        color: #ffffff;
+    }
+
+    /* Premium #1a1a2e Theme Header */
+    .bg-primary {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%) !important;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .bg-primary::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(102, 126, 234, 0.15), transparent);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+        filter: blur(60px);
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-30px); }
+    }
+
+    /* Premium Project Card on #1a1a2e Background */
+    .project-card {
+        background: rgba(26, 26, 46, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 25px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .project-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, 
+            transparent, 
+            rgba(102, 126, 234, 0.15), 
+            transparent);
+        transition: left 0.7s;
+    }
+
+    .project-card:hover::before {
+        left: 100%;
+    }
+
+    .project-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 30px 80px rgba(102, 126, 234, 0.3);
+        border-color: rgba(102, 126, 234, 0.4);
+    }
+
+    .project-card .card-img-top {
+        transition: transform 0.5s ease;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .project-card:hover .card-img-top {
+        transform: scale(1.1);
+    }
+
+    .project-card .card-body {
+        padding: 30px;
+    }
+
+    /* Premium Button Styles */
+    .btn-custom {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 12px 30px;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-custom::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    .btn-custom:hover::before {
+        left: 100%;
+    }
+
+    .btn-custom:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6);
+        color: white;
+    }
+
+    .btn-outline-light {
+        border-radius: 15px;
+        font-weight: 600;
+        padding: 12px 30px;
+        transition: all 0.3s ease;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        color: #ffffff;
+        background: transparent;
+    }
+
+    .btn-outline-light:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Premium Badge Styles */
+    .badge {
+        font-size: 0.75rem;
+        padding: 6px 12px;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+    .badge.bg-warning {
+        background: linear-gradient(135deg, #ffd700, #ffa500) !important;
+        box-shadow: 0 3px 10px rgba(255, 215, 0, 0.4);
+        color: #000 !important;
+    }
+
+    .badge.bg-info {
+        background: linear-gradient(135deg, #667eea, #764ba2) !important;
+        color: white !important;
+        box-shadow: 0 3px 10px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Premium Alert Box */
+    .alert-info {
+        background: rgba(26, 26, 46, 0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(102, 126, 234, 0.4);
+        border-radius: 25px;
+        padding: 40px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        color: #ffffff;
+    }
+
+    /* Card Footer Enhancement */
+    .card-footer {
+        padding: 15px 30px;
+        background: rgba(102, 126, 234, 0.08) !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #cccccc;
+    }
+
+    /* Statistics Section */
+    .stats-section {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        position: relative;
+        overflow: hidden;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stats-section::before {
+        content: '';
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        background: conic-gradient(from 0deg, transparent, rgba(102, 126, 234, 0.15), transparent, rgba(118, 75, 162, 0.15), transparent);
+        animation: quantumRotate 20s linear infinite;
+    }
+
+    @keyframes quantumRotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .stat-item {
+        position: relative;
+        z-index: 2;
+    }
+
+    .stat-item .display-4 {
+        font-weight: 800;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 2px 10px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Premium CTA Section - Updated to match other sections */
+    .cta-section {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        position: relative;
+        overflow: hidden;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cta-section::before {
+        content: '';
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        background: conic-gradient(from 0deg, transparent, rgba(102, 126, 234, 0.15), transparent, rgba(118, 75, 162, 0.15), transparent);
+        animation: quantumRotate 20s linear infinite;
+    }
+
+    /* Floating Animation */
+    .floating-element {
+        animation: floatUpDown 3s ease-in-out infinite;
+    }
+
+    @keyframes floatUpDown {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+
+    /* Scroll Animations */
+    .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+    }
+
+    .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Text Colors for #1a1a2e Background */
+    .text-dark {
+        color: #ffffff !important;
+    }
+
+    .text-muted {
+        color: #b8b8d0 !important;
+    }
+
+    .text-light {
+        color: #ffffff !important;
+    }
+
+    /* Section Backgrounds */
+    .bg-light-custom {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+
+    /* Premium Gradient Text */
+    .gradient-text {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Card Text Colors */
+    .card-title {
+        color: #ffffff !important;
+    }
+
+    .card-text {
+        color: #b8b8d0 !important;
+    }
+
+    /* Lead Text */
+    .lead {
+        color: #b8b8d0 !important;
+    }
+
+    /* Alert Heading */
+    .alert-heading {
+        color: #ffffff !important;
+    }
+
+    /* Main Content Background */
+    .main-content {
+        background: #1a1a2e;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="bg-primary text-white py-5">
+    <div class="container text-center" style="position: relative; z-index: 1;">
+        <h1 class="display-4 fw-bold mb-3">My Projects</h1>
+        <p class="lead mb-0">A showcase of my work and accomplishments</p>
+    </div>
+</section>
+
+<!-- Projects Grid -->
+<section class="py-5 main-content">
+    <div class="container">
+        {% if projects %}
+        <div class="row">
+            {% for project in projects %}
+            <div class="col-lg-4 col-md-6 mb-4 fade-in-up">
+                <div class="card project-card h-100">
+                    {% if project.image %}
+                    <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}">
+                    {% else %}
+                    <div class="card-img-top d-flex align-items-center justify-content-center" 
+                         style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-project-diagram fa-5x text-white"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title mb-0 fw-bold">{{ project.title }}</h5>
+                            {% if project.featured %}
+                            <span class="badge bg-warning">
+                                <i class="fas fa-star"></i> Featured
+                            </span>
+                            {% endif %}
+                        </div>
+                        
+                        <p class="card-text flex-grow-1">{{ project.description }}</p>
+                        
+                        <div class="mb-3">
+                            <strong class="d-block mb-2 small text-uppercase text-muted">Technologies:</strong>
+                            <div>
+                                {% for tech in project.technologies.split %}
+                                <span class="badge bg-info me-1 mb-1">{{ tech }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex gap-2 mt-auto">
+                            {% if project.demo_link %}
+                            <a href="{{ project.demo_link }}" target="_blank" class="btn btn-custom flex-fill">
+                                <i class="fas fa-external-link-alt me-2"></i>Live Demo
+                            </a>
+                            {% endif %}
+                            {% if project.github_link %}
+                            <a href="{{ project.github_link }}" target="_blank" class="btn btn-outline-light flex-fill">
+                                <i class="fab fa-github me-2"></i>Code
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-top text-muted small">
+                        <i class="far fa-calendar-alt me-2"></i>{{ project.created_at|date:"M d, Y" }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="row justify-content-center">
+            <div class="col-lg-6 fade-in-up">
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle fa-3x mb-3 gradient-text"></i>
+                    <h4 class="alert-heading fw-bold">No Projects Yet</h4>
+                    <p class="text-muted">Projects will appear here once you add them through the admin panel.</p>
+                    <hr style="border-color: rgba(255,255,255,0.1);">
+                    <a href="/admin/" class="btn btn-custom mt-2">
+                        <i class="fas fa-plus-circle me-2"></i>Go to Admin Panel
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Statistics Section -->
+{% if projects %}
+<section class="py-5 stats-section text-white">
+    <div class="container" style="position: relative; z-index: 1;">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4 stat-item">
+                <i class="fas fa-project-diagram fa-3x mb-3" style="color: #667eea;"></i>
+                <h2 class="display-4 fw-bold">{{ projects.count }}</h2>
+                <p class="lead mb-0">Projects Completed</p>
+            </div>
+            <div class="col-md-3 mb-4 stat-item">
+                <i class="fas fa-code fa-3x mb-3" style="color: #764ba2;"></i>
+                <h2 class="display-4 fw-bold">10+</h2>
+                <p class="lead mb-0">Technologies Used</p>
+            </div>
+            <div class="col-md-3 mb-4 stat-item">
+                <i class="fas fa-users fa-3x mb-3" style="color: #f093fb;"></i>
+                <h2 class="display-4 fw-bold">1000+</h2>
+                <p class="lead mb-0">Happy Users</p>
+            </div>
+            <div class="col-md-3 mb-4 stat-item">
+                <i class="fas fa-clock fa-3x mb-3" style="color: #667eea;"></i>
+                <h2 class="display-4 fw-bold">5+</h2>
+                <p class="lead mb-0">Years Experience</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Call to Action - Updated to match the stats section style -->
+<section class="py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container" style="position: relative; z-index: 1;">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center fade-in-up">
+                <i class="fas fa-handshake fa-3x mb-4 floating-element" style="color: #e8eaf1;"></i>
+                <h2 class="display-5 fw-bold mb-3">Let's Build Something Together</h2>
+                <p class="lead mb-4">
+                    Ready to bring your ideas to life? Let's discuss your project and create something amazing!
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="{% url 'contact' %}" class="btn btn-custom btn-lg">
+                        <i class="fas fa-envelope me-2"></i>Get In Touch
+                    </a>
+                    <a href="https://github.com/wi639" target="_blank" class="btn btn-outline-light btn-lg">
+                        <i class="fab fa-github me-2"></i>View GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Scroll animations
+    document.addEventListener('DOMContentLoaded', function() {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with fade-in-up class
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add hover effects to project cards
+        const projectCards = document.querySelectorAll('.project-card');
+        projectCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    });
+</script>
+{% endblock %}

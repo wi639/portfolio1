@@ -1,0 +1,684 @@
+{% extends 'base.html' %}
+
+{% block title %}Projects - Wilson Lenangida Portfolio{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section */
+    .projects-hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        position: relative;
+        overflow: hidden;
+        padding: 100px 0;
+    }
+    
+    .projects-hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 600px;
+        height: 600px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        animation: float 8s ease-in-out infinite;
+    }
+    
+    .projects-hero::after {
+        content: '';
+        position: absolute;
+        bottom: -40%;
+        left: -10%;
+        width: 500px;
+        height: 500px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite reverse;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-30px); }
+    }
+    
+    /* Filter Tabs */
+    .filter-btn {
+        background: white;
+        color: #667eea;
+        border: 2px solid #667eea;
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+    
+    .filter-btn:hover,
+    .filter-btn.active {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+    
+    /* Project Card */
+    .project-card-modern {
+        border: none;
+        border-radius: 25px;
+        overflow: hidden;
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        position: relative;
+        background: white;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    }
+    
+    .project-card-modern:hover {
+        transform: translateY(-20px) scale(1.02);
+        box-shadow: 0 30px 70px rgba(0,0,0,0.2);
+    }
+    
+    /* Image Container */
+    .project-image-container {
+        position: relative;
+        overflow: hidden;
+        height: 280px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+    
+    .project-image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    
+    .project-card-modern:hover .project-image-container img {
+        transform: scale(1.1);
+    }
+    
+    /* Overlay */
+    .project-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.95), rgba(118, 75, 162, 0.95));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+    
+    .project-card-modern:hover .project-overlay {
+        opacity: 1;
+    }
+    
+    .overlay-content {
+        text-align: center;
+        transform: translateY(20px);
+        transition: transform 0.4s ease;
+    }
+    
+    .project-card-modern:hover .overlay-content {
+        transform: translateY(0);
+    }
+    
+    /* Featured Badge */
+    .featured-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #f093fb, #f5576c);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        z-index: 2;
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+    
+    /* Technology Tags */
+    .tech-tag {
+        display: inline-block;
+        background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+        color: #495057;
+        padding: 6px 15px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        margin: 3px;
+        transition: all 0.3s;
+        border: 1px solid #dee2e6;
+    }
+    
+    .tech-tag:hover {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    /* Project Links */
+    .project-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 25px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s;
+        border: 2px solid;
+    }
+    
+    .project-link-primary {
+        background: white;
+        color: #667eea;
+        border-color: white;
+    }
+    
+    .project-link-primary:hover {
+        background: transparent;
+        color: white;
+        transform: translateY(-3px);
+    }
+    
+    .project-link-secondary {
+        background: transparent;
+        color: white;
+        border-color: white;
+    }
+    
+    .project-link-secondary:hover {
+        background: white;
+        color: #667eea;
+        transform: translateY(-3px);
+    }
+    
+    /* Stats Cards */
+    .stats-item {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+        border: 2px solid transparent;
+    }
+    
+    .stats-item:hover {
+        transform: translateY(-10px);
+        border-color: #667eea;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .stats-number {
+        font-size: 3rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    /* Category Icons */
+    .category-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .icon-web {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+    
+    .icon-mobile {
+        background: linear-gradient(135deg, #f093fb, #f5576c);
+    }
+    
+    .icon-ai {
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+    }
+    
+    .icon-ecommerce {
+        background: linear-gradient(135deg, #43e97b, #38f9d7);
+    }
+    
+    /* Gradient Text */
+    .gradient-text {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 80px 20px;
+    }
+    
+    .empty-icon {
+        width: 150px;
+        height: 150px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 30px;
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+    }
+    
+    /* Loading Animation */
+    .loading {
+        display: none;
+        text-align: center;
+        padding: 50px;
+    }
+    
+    .loading.active {
+        display: block;
+    }
+    
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="projects-hero text-white">
+    <div class="container" style="position: relative; z-index: 1;">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <span class="badge bg-light text-primary px-3 py-2 rounded-pill mb-3">
+                    <i class="fas fa-rocket"></i> My Portfolio
+                </span>
+                <h1 class="display-2 fw-bold mb-4">Amazing Projects</h1>
+                <p class="lead mb-4" style="font-size: 1.3rem;">
+                    Explore my collection of innovative projects that showcase my skills 
+                    in web development, mobile applications, and software engineering.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <div class="text-center">
+                        <div class="fs-1 fw-bold">{{ projects.count }}+</div>
+                        <small>Total Projects</small>
+                    </div>
+                    <div class="text-center">
+                        <div class="fs-1 fw-bold">1K+</div>
+                        <small>Active Users</small>
+                    </div>
+                    <div class="text-center">
+                        <div class="fs-1 fw-bold">15+</div>
+                        <small>Technologies</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div style="animation: float 3s ease-in-out infinite;">
+                    <i class="fas fa-project-diagram" style="font-size: 15rem; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Filter Section -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <button class="filter-btn active" data-filter="all">
+                <i class="fas fa-th me-2"></i>All Projects
+            </button>
+            <button class="filter-btn" data-filter="featured">
+                <i class="fas fa-star me-2"></i>Featured
+            </button>
+            <button class="filter-btn" data-filter="web">
+                <i class="fas fa-globe me-2"></i>Websites
+            </button>
+            <button class="filter-btn" data-filter="app">
+                <i class="fas fa-mobile-alt me-2"></i>Applications
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Grid -->
+<section class="py-5">
+    <div class="container">
+        {% if projects %}
+        <!-- Loading Animation -->
+        <div class="loading">
+            <div class="spinner"></div>
+            <p class="mt-3 text-muted">Loading projects...</p>
+        </div>
+        
+        <div class="row g-4" id="projects-container">
+            {% for project in projects %}
+            <div class="col-lg-4 col-md-6 project-item" 
+                 data-category="{% if project.featured %}featured{% endif %}">
+                <div class="project-card-modern">
+                    <!-- Featured Badge -->
+                    {% if project.featured %}
+                    <div class="featured-badge">
+                        <i class="fas fa-star me-1"></i>Featured
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Project Image -->
+                    <div class="project-image-container">
+                        {% if project.image %}
+                        <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                        {% else %}
+                        <div class="d-flex align-items-center justify-content-center h-100">
+                            <i class="fas fa-project-diagram fa-5x text-white" style="opacity: 0.5;"></i>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Overlay -->
+                        <div class="project-overlay">
+                            <div class="overlay-content">
+                                <h4 class="text-white fw-bold mb-3">View Project</h4>
+                                <div class="d-flex gap-2 justify-content-center">
+                                    {% if project.demo_link %}
+                                    <a href="{{ project.demo_link }}" target="_blank" class="project-link project-link-primary">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        <span>Live Demo</span>
+                                    </a>
+                                    {% endif %}
+                                    {% if project.github_link %}
+                                    <a href="{{ project.github_link }}" target="_blank" class="project-link project-link-secondary">
+                                        <i class="fab fa-github"></i>
+                                        <span>Code</span>
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project Info -->
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">{{ project.title }}</h5>
+                        <p class="text-muted mb-3" style="line-height: 1.7;">
+                            {{ project.description|truncatewords:25 }}
+                        </p>
+                        
+                        <!-- Technologies -->
+                        <div class="mb-3">
+                            <small class="text-uppercase fw-bold text-muted d-block mb-2">
+                                Technologies:
+                            </small>
+                            <div class="d-flex flex-wrap">
+                                {% for tech in project.technologies.split %}
+                                <span class="tech-tag">{{ tech }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <!-- Project Meta -->
+                        <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                            <small class="text-muted">
+                                <i class="far fa-calendar-alt me-1"></i>
+                                {{ project.created_at|date:"M d, Y" }}
+                            </small>
+                            {% if project.featured %}
+                            <span class="badge bg-warning text-dark">
+                                <i class="fas fa-star"></i> Top Project
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Empty State -->
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="fas fa-folder-open fa-5x text-white"></i>
+            </div>
+            <h2 class="fw-bold mb-3">No Projects Yet</h2>
+            <p class="lead text-muted mb-4">
+                Projects will appear here once you add them through the admin panel.
+            </p>
+            <a href="/admin/" class="btn btn-lg px-5" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 50px;">
+                <i class="fas fa-plus-circle me-2"></i>Add Your First Project
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Project Categories -->
+{% if projects %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3">
+                Project <span class="gradient-text">Categories</span>
+            </h2>
+            <p class="lead text-muted">Diverse portfolio across multiple domains</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item">
+                    <div class="category-icon icon-web">
+                        <i class="fas fa-globe fa-2x text-white"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">Web Applications</h4>
+                    <p class="text-muted mb-0">Full-stack platforms</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item">
+                    <div class="category-icon icon-mobile">
+                        <i class="fas fa-mobile-alt fa-2x text-white"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">Mobile Apps</h4>
+                    <p class="text-muted mb-0">iOS & Android</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item">
+                    <div class="category-icon icon-ai">
+                        <i class="fas fa-brain fa-2x text-white"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">AI Solutions</h4>
+                    <p class="text-muted mb-0">Machine Learning</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item">
+                    <div class="category-icon icon-ecommerce">
+                        <i class="fas fa-shopping-cart fa-2x text-white"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">E-Commerce</h4>
+                    <p class="text-muted mb-0">Online stores</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Statistics Section -->
+{% if projects %}
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item">
+                    <i class="fas fa-code fa-3x mb-3 gradient-text"></i>
+                    <div class="stats-number">{{ projects.count }}</div>
+                    <p class="text-muted fw-bold mb-0">Projects Completed</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item">
+                    <i class="fas fa-users fa-3x mb-3 gradient-text"></i>
+                    <div class="stats-number">1K+</div>
+                    <p class="text-muted fw-bold mb-0">Active Users</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item">
+                    <i class="fas fa-star fa-3x mb-3 gradient-text"></i>
+                    <div class="stats-number">5.0</div>
+                    <p class="text-muted fw-bold mb-0">Client Rating</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item">
+                    <i class="fas fa-trophy fa-3x mb-3 gradient-text"></i>
+                    <div class="stats-number">15+</div>
+                    <p class="text-muted fw-bold mb-0">Technologies Used</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container text-center text-white">
+        <i class="fas fa-lightbulb fa-4x mb-4" style="animation: float 2s ease-in-out infinite;"></i>
+        <h2 class="display-4 fw-bold mb-3">Have a Project in Mind?</h2>
+        <p class="lead mb-4" style="font-size: 1.3rem;">
+            Let's collaborate and bring your ideas to life with cutting-edge technology!
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{% url 'contact' %}" class="btn btn-light btn-lg px-5" style="border-radius: 50px; font-weight: 600;">
+                <i class="fas fa-envelope me-2"></i>Get In Touch
+            </a>
+            <a href="{% url 'skills' %}" class="btn btn-outline-light btn-lg px-5" style="border-radius: 50px; font-weight: 600;">
+                <i class="fas fa-code me-2"></i>View Skills
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Filter functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectItems = document.querySelectorAll('.project-item');
+    const projectsContainer = document.getElementById('projects-container');
+    const loading = document.querySelector('.loading');
+    
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Show loading
+            if (loading) {
+                loading.classList.add('active');
+                projectsContainer.style.opacity = '0.3';
+            }
+            
+            // Remove active class from all buttons
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            const filter = this.getAttribute('data-filter');
+            
+            // Simulate loading delay for smooth UX
+            setTimeout(() => {
+                projectItems.forEach(item => {
+                    if (filter === 'all') {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 50);
+                    } else if (filter === 'featured' && item.getAttribute('data-category').includes('featured')) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 50);
+                    } else if (filter === 'web' || filter === 'app') {
+                        // You can add custom data attributes for these categories
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 50);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+                
+                // Hide loading
+                if (loading) {
+                    loading.classList.remove('active');
+                    projectsContainer.style.opacity = '1';
+                }
+            }, 500);
+        });
+    });
+    
+    // Initialize project items with animation
+    projectItems.forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+            item.style.transition = 'all 0.5s ease';
+            item.style.opacity = '1';
+            item.style.transform = 'translateY(0)';
+        }, index * 100);
+    });
+});
+
+// Smooth scroll for internal links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+</script>
+{% endblock %}

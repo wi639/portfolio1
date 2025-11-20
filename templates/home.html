@@ -1,0 +1,777 @@
+{% extends 'base.html' %}
+
+{% block title %}Home- Wilson Lenangida | Lead Developer{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Premium Dark Theme with Masculine Colors */
+    .hero-section {
+        background: linear-gradient(135deg, #1a1a2e 0%, #1a1a2e 50%, #16213e 100%);
+        position: relative;
+        overflow: hidden;
+        min-height: 100vh;
+    }
+
+    /* Animated Geometric Pattern */
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+            linear-gradient(30deg, #1a1a2e 12%, transparent 12.5%, transparent 87%, #1a1a2e 87.5%, #1a1a2e),
+            linear-gradient(150deg, #1a1a2e 12%, transparent 12.5%, transparent 87%, #1a1a2e 87.5%, #1a1a2e),
+            linear-gradient(30deg, #1a1a2e 12%, transparent 12.5%, transparent 87%, #1a1a2e 87.5%, #1a1a2e),
+            linear-gradient(150deg, #1a1a2e 12%, transparent 12.5%, transparent 87%, #1a1a2e 87.5%, #1a1a2e),
+            linear-gradient(60deg, #16213e77 25%, transparent 25.5%, transparent 75%, #16213e77 75%, #16213e77),
+            linear-gradient(60deg, #16213e77 25%, transparent 25.5%, transparent 75%, #16213e77 75%, #16213e77);
+        background-size: 80px 140px;
+        background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
+        opacity: 0.1;
+        animation: geometricShift 20s linear infinite;
+    }
+
+    @keyframes geometricShift {
+        0% { transform: translateY(0px); }
+        100% { transform: translateY(140px); }
+    }
+
+    /* Premium Accent Glow */
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: floatGlow 8s ease-in-out infinite;
+    }
+
+    @keyframes floatGlow {
+        0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.5; }
+        50% { transform: translateY(-30px) translateX(20px) scale(1.1); opacity: 0.8; }
+    }
+
+    /* Masculine Typography */
+    .display-2 {
+        font-family: 'Inter', sans-serif;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+
+    /* Premium Badge */
+    .premium-badge {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        padding: 10px 24px;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .premium-badge::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    .premium-badge:hover::before {
+        left: 100%;
+    }
+
+    .premium-badge:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Strong Typewriter Effect */
+    .strong-typewriter {
+        overflow: hidden;
+        border-right: 3px solid #667eea;
+        white-space: nowrap;
+        margin: 0 auto;
+        animation: 
+            typing 3.5s steps(40, end),
+            blink-caret 0.75s step-end infinite;
+        font-weight: 700;
+        background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    @keyframes typing {
+        from { width: 0 }
+        to { width: 100% }
+    }
+
+    @keyframes blink-caret {
+        from, to { border-color: transparent }
+        50% { border-color: #667eea; }
+    }
+
+    /* Premium Button Design */
+    .premium-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        padding: 15px 40px;
+        border-radius: 15px;
+        font-weight: 600;
+        font-size: 1rem;
+        letter-spacing: 0.5px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    .premium-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    .premium-btn:hover::before {
+        left: 100%;
+    }
+
+    .premium-btn:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 15px 45px rgba(102, 126, 234, 0.6);
+        color: white;
+    }
+
+    .premium-btn-outline {
+        background: transparent;
+        border: 2px solid #667eea;
+        color: #667eea;
+        box-shadow: none;
+    }
+
+    .premium-btn-outline:hover {
+        background: #667eea;
+        color: white;
+    }
+
+    /* Strong Skill Cards */
+    .strong-skill-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 30px;
+        transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .strong-skill-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+        transition: left 0.6s;
+    }
+
+    .strong-skill-card:hover::before {
+        left: 100%;
+    }
+
+    .strong-skill-card:hover {
+        transform: translateY(-10px);
+        border-color: rgba(102, 126, 234, 0.3);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Skill Icon Design */
+    .skill-icon-wrapper {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .skill-icon-wrapper::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    .strong-skill-card:hover .skill-icon-wrapper {
+        transform: rotate(5deg) scale(1.1);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+    }
+
+    .strong-skill-card:hover .skill-icon-wrapper::before {
+        left: 100%;
+    }
+
+    /* Progress Bar */
+    .premium-progress {
+        height: 8px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .premium-progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 10px;
+        position: relative;
+        animation: progressLoad 1.5s ease-out;
+    }
+
+    @keyframes progressLoad {
+        0% { width: 0%; }
+    }
+
+    .premium-progress-bar::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        animation: progressShine 2s infinite;
+    }
+
+    @keyframes progressShine {
+        0% { left: -100%; }
+        100% { left: 200%; }
+    }
+
+    /* Project Cards */
+    .masculine-project-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        position: relative;
+    }
+
+    .masculine-project-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        opacity: 0;
+        transition: opacity 0.4s;
+    }
+
+    .masculine-project-card:hover::before {
+        opacity: 1;
+    }
+
+    .masculine-project-card:hover {
+        transform: translateY(-15px);
+        border-color: rgba(102, 126, 234, 0.3);
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .project-image-container {
+        position: relative;
+        overflow: hidden;
+        height: 220px;
+    }
+
+    .project-image-container img {
+        transition: transform 0.6s ease;
+    }
+
+    .masculine-project-card:hover .project-image-container img {
+        transform: scale(1.1);
+    }
+
+    /* Stats Section */
+    .stats-section {
+        background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 40px 30px;
+        transition: all 0.4s ease;
+        text-align: center;
+    }
+
+    .stat-card:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-10px);
+        border-color: rgba(102, 126, 234, 0.3);
+    }
+
+    .stat-number {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+    }
+
+    /* Section Divider */
+    .section-divider {
+        height: 4px;
+        width: 100px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        margin: 20px auto;
+        border-radius: 10px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .section-divider::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+        animation: dividerShine 2s infinite;
+    }
+
+    @keyframes dividerShine {
+        0% { left: -100%; }
+        100% { left: 200%; }
+    }
+
+    /* Technology Badges */
+    .tech-badge {
+        background: rgba(102, 126, 234, 0.1);
+        border: 1px solid rgba(102, 126, 234, 0.3);
+        color: #667eea;
+        padding: 8px 16px;
+        border-radius: 15px;
+        font-weight: 600;
+        font-size: 0.8rem;
+        transition: all 0.3s ease;
+    }
+
+    .tech-badge:hover {
+        background: rgba(102, 126, 234, 0.2);
+        transform: translateY(-2px);
+    }
+
+    /* Social Links */
+    .social-link {
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        color: white;
+        text-decoration: none;
+    }
+
+    .social-link:hover {
+        background: rgba(102, 126, 234, 0.2);
+        border-color: rgba(102, 126, 234, 0.5);
+        transform: translateY(-3px);
+        color: white;
+    }
+
+    /* Floating Animation */
+    .floating-element {
+        animation: floatUpDown 4s ease-in-out infinite;
+    }
+
+    @keyframes floatUpDown {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .hero-section {
+            min-height: 80vh;
+        }
+        
+        .display-2 {
+            font-size: 2.5rem;
+        }
+        
+        .premium-btn {
+            padding: 12px 30px;
+            font-size: 0.9rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+        }
+    }
+
+    /* Scroll Animations */
+    .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+    }
+
+    .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Premium Hero Section -->
+<section class="hero-section">
+    <div class="container py-5">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-7 text-white">
+                <div class="mb-4 fade-in-up">
+                    <span class="premium-badge text-white">
+                        <i class="fas fa-code me-2"></i>Available for Premium Projects
+                    </span>
+                </div>
+                
+                <h1 class="display-2 fw-bold mb-3 fade-in-up" style="line-height: 1.2;">
+                    Hi, I'm <span class="strong-typewriter">Wilson Lenangida</span>
+                </h1>
+                
+                <h2 class="h3 mb-4 fw-light fade-in-up">
+                    <span style="color: #667eea;">Lead Developer</span> | 
+                    <span style="color: #764ba2;">Web Architect</span> | 
+                    <span style="color: #f093fb;">Software Engineer</span>
+                </h2>
+                
+                <p class="lead mb-5 fade-in-up" style="font-size: 1.25rem; line-height: 1.8;">
+                    I build exceptional digital experiences that combine clean code with beautiful design.
+                    Founder of Kelhonic Technology company</strong> and creator of innovative apps 
+                    like <strong>Loiket</strong>, <strong>Mood Mosaic</strong>, and <strong>Hustle Mtaani</strong>.
+                </p>
+                
+                <div class="d-flex gap-3 flex-wrap fade-in-up">
+                    <a href="{% url 'projects' %}" class="premium-btn">
+                        <i class="fas fa-rocket me-2"></i>View My Work
+                    </a>
+                    <a href="{% url 'contact' %}" class="premium-btn premium-btn-outline">
+                        <i class="fas fa-envelope me-2"></i>Get In Touch
+                    </a>
+                </div>
+                
+                <div class="mt-5 d-flex gap-3 fade-in-up">
+                    <a href="https://github.com/wi639" target="_blank" class="social-link" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://twitter.com/Wlenangida26759" target="_blank" class="social-link" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://instagram.com/mus.a.__" target="_blank" class="social-link" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    
+                </div>
+            </div>
+            
+            <div class="col-lg-5 text-center d-none d-lg-block">
+                <div class="floating-element">
+                    <div class="position-relative">
+                        <div class="skill-icon-wrapper mx-auto mb-4" style="width: 120px; height: 120px;">
+                            <i class="fas fa-laptop-code text-white" style="font-size: 3rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section py-5 text-white">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <i class="fas fa-project-diagram fa-2x mb-3" style="color: #667eea;"></i>
+                    <div class="stat-number">{{ projects.count|default:"7" }}+</div>
+                    <p class="mb-0 text-light">Projects Completed</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <i class="fas fa-users fa-2x mb-3" style="color: #764ba2;"></i>
+                    <div class="stat-number">1000+</div>
+                    <p class="mb-0 text-light">Happy Clients</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <i class="fas fa-code fa-2x mb-3" style="color: #f093fb;"></i>
+                    <div class="stat-number">15+</div>
+                    <p class="mb-0 text-light">Technologies</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <i class="fas fa-award fa-2x mb-3" style="color: #667eea;"></i>
+                    <div class="stat-number">5+</div>
+                    <p class="mb-0 text-light">Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 100%);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3 text-white">Technical Expertise</h2>
+            <div class="section-divider"></div>
+            <p class="lead text-light">Technologies I work with to bring ideas to life</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for skill in skills %}
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="strong-skill-card text-center text-white">
+                    <div class="skill-icon-wrapper">
+                        <i class="fas fa-{{ skill.icon|default:'code' }} text-white fa-2x"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">{{ skill.name }}</h5>
+                    <p class="text-light small mb-3">{{ skill.category }}</p>
+                    <div class="premium-progress mb-2">
+                        <div class="premium-progress-bar" style="width: {{ skill.proficiency }}%;"></div>
+                    </div>
+                    <small class="text-light">{{ skill.proficiency }}% Proficiency</small>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <div class="strong-skill-card text-white">
+                    <i class="fas fa-info-circle fa-3x mb-3" style="color: #667eea;"></i>
+                    <h4>Skills Loading</h4>
+                    <p>Add skills from the admin panel to display them here!</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section class="py-5 bg-dark">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3 text-white">Featured Projects</h2>
+            <div class="section-divider"></div>
+            <p class="lead text-light">Showcase of my best work and achievements</p>
+        </div>
+        
+        {% if featured_projects %}
+        <div class="row g-4">
+            {% for project in featured_projects %}
+            <div class="col-lg-4 col-md-6">
+                <div class="masculine-project-card h-100 text-white">
+                    <div class="project-image-container">
+                        {% if project.image %}
+                        <img src="{{ project.image.url }}" class="w-100 h-100" alt="{{ project.title }}" style="object-fit: cover;">
+                        {% else %}
+                        <div class="w-100 h-100 d-flex align-items-center justify-content-center" 
+                             style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-project-diagram fa-3x"></i>
+                        </div>
+                        {% endif %}
+                        <div class="position-absolute top-0 end-0 m-3">
+                            <span class="premium-badge">
+                                <i class="fas fa-star"></i> Featured
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4">
+                        <h5 class="fw-bold mb-2">{{ project.title }}</h5>
+                        <p class="text-light mb-3">{{ project.description|truncatewords:20 }}</p>
+                        
+                        <div class="mb-3">
+                            {% for tech in project.technologies.split|slice:":3" %}
+                            <span class="tech-badge me-1 mb-1">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="d-flex gap-2">
+                            {% if project.demo_link %}
+                            <a href="{{ project.demo_link }}" target="_blank" class="premium-btn btn-sm flex-fill text-center">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                            {% endif %}
+                            {% if project.github_link %}
+                            <a href="{{ project.github_link }}" target="_blank" class="premium-btn premium-btn-outline btn-sm flex-fill text-center">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{% url 'projects' %}" class="premium-btn btn-lg px-5">
+                <i class="fas fa-th me-2"></i>View All Projects
+            </a>
+        </div>
+        {% else %}
+        <div class="text-center">
+            <div class="strong-skill-card text-white d-inline-block">
+                <i class="fas fa-folder-open fa-3x mb-3" style="color: #667eea;"></i>
+                <h4>No Projects Yet</h4>
+                <p>Add featured projects from the admin panel!</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center text-white">
+                <h2 class="display-5 fw-bold mb-4">About Me</h2>
+                <div class="section-divider mx-auto"></div>
+                
+                <div class="strong-skill-card text-start mb-4">
+                    <p class="lead mb-3">
+                        As a <strong style="color: #667eea;">Lead Developer</strong> and founder of <strong style="color: #764ba2;">Kelhonic</strong>, 
+                        I bring ideas to life through clean, efficient code and intuitive user experiences.
+                    </p>
+                    
+                    <p class="mb-3">
+                        With expertise spanning web development, mobile applications, and software engineering, 
+                        I've built platforms serving thousands of users across Kenya. From property listing 
+                        platforms like <strong>Loiket</strong> to innovative solutions like <strong>Mood Mosaic</strong> 
+                        and <strong>Hustle Mtaani</strong>, I'm passionate about creating technology that solves real-world problems.
+                    </p>
+                    
+                    <p class="mb-0">
+                        My approach combines technical excellence with strategic thinking, ensuring every project 
+                        not only works flawlessly but also delivers measurable business value.
+                    </p>
+                </div>
+                
+                <div class="d-flex flex-wrap gap-2 mb-4 justify-content-center">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Django</span>
+                    <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">PostgreSQL</span>
+                    <span class="tech-badge">Git</span>
+                    <span class="tech-badge">Bootstrap</span>
+                    <span class="tech-badge">HTML/CSS</span>
+                </div>
+                
+                <a href="{% url 'contact' %}" class="premium-btn btn-lg">
+                    <i class="fas fa-paper-plane me-2"></i>Start a Project
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container text-center text-white">
+        <h2 class="display-5 fw-bold mb-4">Ready to Start Your Project?</h2>
+        <p class="lead mb-4">Let's collaborate and create something amazing together!</p>
+        <a href="{% url 'contact' %}" class="premium-btn" style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px);">
+            <i class="fas fa-rocket me-2"></i>Get Started Now
+        </a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Scroll animations
+    document.addEventListener('DOMContentLoaded', function() {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with fade-in-up class
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add hover effects to skill cards
+        const skillCards = document.querySelectorAll('.strong-skill-card');
+        skillCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,688 @@
+{% extends 'base.html' %}
+
+{% block title %}Skills & Expertise - Wilson Lenangida{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* #1a1a2e Background Theme */
+    body {
+        background: #1a1a2e !important;
+        color: #ffffff;
+    }
+
+    /* Hero Section with #1a1a2e Theme */
+    .skills-hero {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        position: relative;
+        overflow: hidden;
+        padding: 120px 0;
+    }
+    
+    .skills-hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(circle, rgba(102, 126, 234, 0.15), transparent);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+        filter: blur(60px);
+    }
+    
+    .skills-hero::after {
+        content: '';
+        position: absolute;
+        bottom: -40%;
+        left: -10%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(118, 75, 162, 0.15), transparent);
+        border-radius: 50%;
+        animation: float 8s ease-in-out infinite reverse;
+        filter: blur(60px);
+    }
+    
+    @keyframes float {
+        0%, 100% { 
+            transform: translateY(0px) translateX(0px);
+        }
+        50% { 
+            transform: translateY(-40px) translateX(20px);
+        }
+    }
+    
+    /* Premium Glassmorphism Category Card */
+    .category-card {
+        background: rgba(26, 26, 46, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 25px;
+        padding: 40px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        height: 100%;
+    }
+    
+    .category-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, 
+            transparent, 
+            rgba(102, 126, 234, 0.15), 
+            transparent);
+        transition: left 0.7s;
+    }
+    
+    .category-card:hover::before {
+        left: 100%;
+    }
+    
+    .category-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 30px 80px rgba(102, 126, 234, 0.3);
+        border-color: rgba(102, 126, 234, 0.4);
+    }
+    
+    /* Premium Category Icon */
+    .category-icon {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        transition: all 0.4s ease;
+        position: relative;
+    }
+    
+    .category-card:hover .category-icon {
+        transform: scale(1.1);
+        box-shadow: 0 20px 45px rgba(102, 126, 234, 0.6);
+    }
+    
+    /* Premium Skill Item */
+    .skill-item {
+        background: rgba(26, 26, 46, 0.95);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 20px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .skill-item::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(180deg, #667eea, #764ba2);
+        transition: all 0.4s;
+    }
+    
+    .skill-item:hover::after {
+        width: 6px;
+    }
+    
+    .skill-item:hover {
+        transform: translateX(10px);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+    }
+    
+    /* Premium Progress Bar - FIXED */
+    .linear-progress {
+        height: 10px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .linear-progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 10px;
+        position: relative;
+        transition: width 1s ease-out;
+        min-width: 0%; /* Ensure it can be 0% */
+    }
+    
+    .linear-progress-bar::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, 
+            transparent, 
+            rgba(255,255,255,0.4), 
+            transparent);
+        animation: slide 2s infinite;
+    }
+    
+    @keyframes slide {
+        0% { left: -100%; }
+        100% { left: 200%; }
+    }
+    
+    /* Premium Stats Section */
+    .stats-card {
+        background: rgba(26, 26, 46, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        text-align: center;
+        transition: all 0.4s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .stats-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+    }
+    
+    .stats-number {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+    }
+    
+    /* Premium Gradient Text */
+    .gradient-text {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    /* Premium Badge */
+    .premium-badge {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border: none;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: white;
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    /* Circular Progress - FIXED */
+    .circular-chart {
+        display: block;
+        margin: 20px auto;
+        max-width: 120px;
+        max-height: 120px;
+    }
+    
+    .circle-bg {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.1);
+        stroke-width: 3.8;
+    }
+    
+    .circle {
+        fill: none;
+        stroke-width: 3.8;
+        stroke-linecap: round;
+        animation: progress 1.5s ease-out forwards;
+        stroke: url(#gradient);
+    }
+    
+    @keyframes progress {
+        0% {
+            stroke-dasharray: 0 100;
+        }
+    }
+    
+    .percentage-text {
+        fill: #667eea;
+        font-family: sans-serif;
+        font-size: 0.45em;
+        font-weight: 700;
+        text-anchor: middle;
+    }
+    
+    /* Section Backgrounds */
+    .bg-light-custom {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+    
+    /* Floating Animation */
+    .floating-element {
+        animation: floatUpDown 3s ease-in-out infinite;
+    }
+    
+    @keyframes floatUpDown {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+    
+    /* Scroll Animations */
+    .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+    }
+    
+    .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Text Colors for #1a1a2e Background */
+    .text-dark {
+        color: #ffffff !important;
+    }
+
+    .text-muted {
+        color: #b8b8d0 !important;
+    }
+
+    .text-light {
+        color: #ffffff !important;
+    }
+
+    /* Card Text Colors */
+    .card-title {
+        color: #ffffff !important;
+    }
+
+    .card-text {
+        color: #b8b8d0 !important;
+    }
+
+    /* Lead Text */
+    .lead {
+        color: #b8b8d0 !important;
+    }
+
+    /* Main Content Background */
+    .main-content {
+        background: #1a1a2e;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="skills-hero text-white">
+    <div class="container" style="position: relative; z-index: 1;">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <span class="premium-badge mb-3 d-inline-block">
+                    <i class="fas fa-star me-2"></i> Technical Expertise
+                </span>
+                <h1 class="display-2 fw-bold mb-4">Skills & Technologies</h1>
+                <p class="lead mb-4" style="font-size: 1.25rem;">
+                    A comprehensive overview of my technical skills, tools, and expertise 
+                    accumulated over 5+ years of professional development experience.
+                </p>
+                <div class="d-flex gap-4 flex-wrap">
+                    <div class="text-center">
+                        <div class="fs-1 fw-bold" style="color: #667eea;">{{ all_skills.count }}+</div>
+                        <small>Total Skills</small>
+                    </div>
+                    <div class="text-center">
+                        <div class="fs-1 fw-bold" style="color: #764ba2;">5+</div>
+                        <small>Years Experience</small>
+                    </div>
+                    <div class="text-center">
+                        <div class="fs-1 fw-bold" style="color: #f093fb;">15+</div>
+                        <small>Technologies</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="floating-element">
+                    <i class="fas fa-laptop-code" style="font-size: 12rem; opacity: 0.8; color: #667eea;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5 bg-light-custom">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-card fade-in-up">
+                    <i class="fas fa-laptop-code fa-3x mb-3 gradient-text"></i>
+                    <div class="stats-number">{{ frontend_skills.count }}</div>
+                    <p class="mb-0 fw-bold">Frontend Skills</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-card fade-in-up">
+                    <i class="fas fa-server fa-3x mb-3 gradient-text"></i>
+                    <div class="stats-number">{{ backend_skills.count }}</div>
+                    <p class="mb-0 fw-bold">Backend Skills</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-card fade-in-up">
+                    <i class="fas fa-database fa-3x mb-3 gradient-text"></i>
+                    <div class="stats-number">{{ database_skills.count }}</div>
+                    <p class="mb-0 fw-bold">Database Skills</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-card fade-in-up">
+                    <i class="fas fa-tools fa-3x mb-3 gradient-text"></i>
+                    <div class="stats-number">{{ tools_skills.count }}</div>
+                    <p class="mb-0 fw-bold">Tools & Others</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Frontend Skills -->
+{% if frontend_skills %}
+<section class="py-5 main-content">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4 fw-bold mb-3">
+                <span class="gradient-text">Frontend</span> Development
+            </h2>
+            <p class="lead">Building beautiful and responsive user interfaces</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for skill in frontend_skills %}
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card text-center fade-in-up">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <defs>
+                            <linearGradient id="gradient-{{ forloop.counter }}" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path class="circle-bg"
+                            d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"
+                        />
+                        <!-- FIXED: Properly calculate stroke-dasharray -->
+                        {% with dash_value=skill.proficiency|default:0 %}
+                        {% if dash_value >= 0 and dash_value <= 100 %}
+                            <path class="circle"
+                                stroke="url(#gradient-{{ forloop.counter }})"
+                                stroke-dasharray="{{ dash_value }}, 100"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                        {% else %}
+                            <path class="circle"
+                                stroke="url(#gradient-{{ forloop.counter }})"
+                                stroke-dasharray="0, 100"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                        {% endif %}
+                        {% endwith %}
+                        <text x="18" y="20.35" class="percentage-text">
+                            {% with proficiency=skill.proficiency|default:0 %}
+                            {% if proficiency >= 0 and proficiency <= 100 %}
+                                {{ proficiency }}%
+                            {% else %}
+                                0%
+                            {% endif %}
+                            {% endwith %}
+                        </text>
+                    </svg>
+                    <h5 class="fw-bold mt-3 mb-2">{{ skill.name }}</h5>
+                    <p class="text-muted small mb-0">{{ skill.category|title }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Backend Skills -->
+{% if backend_skills %}
+<section class="py-5 bg-light-custom">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4 fw-bold mb-3">
+                <span class="gradient-text">Backend</span> Development
+            </h2>
+            <p class="lead">Server-side logic and database management</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for skill in backend_skills %}
+            <div class="col-lg-6">
+                <div class="skill-item fade-in-up">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0 fw-bold">{{ skill.name }}</h5>
+                        <span class="premium-badge">
+                            {% with proficiency=skill.proficiency|default:0 %}
+                            {% if proficiency >= 0 and proficiency <= 100 %}
+                                {{ proficiency }}%
+                            {% else %}
+                                0%
+                            {% endif %}
+                            {% endwith %}
+                        </span>
+                    </div>
+                    <!-- FIXED: Progress bar with error handling -->
+                    <div class="linear-progress">
+                        {% with proficiency=skill.proficiency|default:0 %}
+                        {% if proficiency >= 0 and proficiency <= 100 %}
+                            <div class="linear-progress-bar" style="width: {{ proficiency }}%;"></div>
+                        {% else %}
+                            <div class="linear-progress-bar" style="width: 0%;"></div>
+                        {% endif %}
+                        {% endwith %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Database Skills -->
+{% if database_skills %}
+<section class="py-5 main-content">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4 fw-bold mb-3">
+                <span class="gradient-text">Database</span> Management
+            </h2>
+            <p class="lead">Data storage, retrieval, and optimization</p>
+        </div>
+        
+        <div class="row justify-content-center g-4">
+            {% for skill in database_skills %}
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card text-center fade-in-up">
+                    <div class="category-icon">
+                        <i class="fas fa-database fa-2x text-white"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">{{ skill.name }}</h5>
+                    <!-- FIXED: Progress bar with error handling -->
+                    <div class="linear-progress">
+                        {% with proficiency=skill.proficiency|default:0 %}
+                        {% if proficiency >= 0 and proficiency <= 100 %}
+                            <div class="linear-progress-bar" style="width: {{ proficiency }}%;"></div>
+                        {% else %}
+                            <div class="linear-progress-bar" style="width: 0%;"></div>
+                        {% endif %}
+                        {% endwith %}
+                    </div>
+                    <p class="text-muted small mb-0 mt-3">
+                        {% with proficiency=skill.proficiency|default:0 %}
+                        {% if proficiency >= 0 and proficiency <= 100 %}
+                            {{ proficiency }}%
+                        {% else %}
+                            0%
+                        {% endif %}
+                        {% endwith %}
+                        Proficiency
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Tools & Others -->
+{% if tools_skills %}
+<section class="py-5 bg-light-custom">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4 fw-bold mb-3">
+                <span class="gradient-text">Tools</span> & Technologies
+            </h2>
+            <p class="lead">Development tools and workflows</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for skill in tools_skills %}
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card fade-in-up">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="category-icon" style="width: 60px; height: 60px; margin-right: 20px;">
+                            <i class="fas fa-tools fa-1x text-white"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h5 class="fw-bold mb-1">{{ skill.name }}</h5>
+                            <p class="text-muted small mb-0">{{ skill.category|title }}</p>
+                        </div>
+                    </div>
+                    <!-- FIXED: Progress bar with error handling -->
+                    <div class="linear-progress">
+                        {% with proficiency=skill.proficiency|default:0 %}
+                        {% if proficiency >= 0 and proficiency <= 100 %}
+                            <div class="linear-progress-bar" style="width: {{ proficiency }}%;"></div>
+                        {% else %}
+                            <div class="linear-progress-bar" style="width: 0%;"></div>
+                        {% endif %}
+                        {% endwith %}
+                    </div>
+                    <div class="text-end mt-2">
+                        <span class="fw-bold gradient-text">
+                            {% with proficiency=skill.proficiency|default:0 %}
+                            {% if proficiency >= 0 and proficiency <= 100 %}
+                                {{ proficiency }}%
+                            {% else %}
+                                0%
+                            {% endif %}
+                            {% endwith %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container text-center text-white">
+        <i class="fas fa-handshake fa-3x mb-4 floating-element"></i>
+        <h2 class="display-4 fw-bold mb-3">Let's Build Something Amazing</h2>
+        <p class="lead mb-4">Ready to bring your ideas to life? Let's discuss your project!</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{% url 'projects' %}" class="btn btn-light btn-lg px-5">
+                <i class="fas fa-folder-open me-2"></i>View Projects
+            </a>
+            <a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg px-5">
+                <i class="fas fa-envelope me-2"></i>Contact Me
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- SVG Gradient Definition -->
+<svg style="display: none;">
+    <defs>
+        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+        </linearGradient>
+    </defs>
+</svg>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Scroll animations
+    document.addEventListener('DOMContentLoaded', function() {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with fade-in-up class
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animate progress bars when they come into view
+        const progressBars = document.querySelectorAll('.linear-progress-bar');
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBar = entry.target;
+                    const width = progressBar.style.width;
+                    progressBar.style.width = '0%';
+                    setTimeout(() => {
+                        progressBar.style.width = width;
+                    }, 100);
+                }
+            });
+        }, observerOptions);
+
+        progressBars.forEach(bar => {
+            progressObserver.observe(bar);
+        });
+    });
+</script>
+{% endblock %}
